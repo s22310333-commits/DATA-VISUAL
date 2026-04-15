@@ -10,9 +10,9 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState("all");
 
   useEffect(() => {
-    fetch("https://fakestoreapi.com/products")
+    fetch("https://dummyjson.com/products")
       .then(res => res.json())
-      .then(result => setData(result));
+      .then(result => setData(result.products));
   }, []);
 
   const categories = ["all", ...new Set(data.map(item => item.category))];
@@ -30,7 +30,7 @@ function App() {
     ? Math.max(...filteredData.map(item => item.price))
     : 0;
 
-  // kategori
+  // kategori chart
   const kategoriData = Object.values(
     filteredData.reduce((acc, item) => {
       if (!acc[item.category]) {
@@ -55,14 +55,6 @@ function App() {
     { year: "2023", sales: 900 },
     { year: "2024", sales: 1200 }
   ];
-
-  // INSIGHT DINAMIS
-  let insightText = "";
-  if (selectedCategory === "all") {
-    insightText = "Menampilkan seluruh data produk dari semua kategori.";
-  } else {
-    insightText = `Menampilkan data khusus untuk kategori ${selectedCategory}.`;
-  }
 
   return (
     <div style={{ background: "#0f172a", minHeight: "100vh", color: "white", padding: "20px" }}>
@@ -170,21 +162,50 @@ function App() {
         </LineChart>
       </div>
 
+      {/* DATA PRODUK */}
+      <div style={{ marginTop: "20px", ...card }}>
+        <h3>Daftar Produk</h3>
+
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+          gap: "15px"
+        }}>
+          {filteredData.map((item) => (
+            <div key={item.id} style={{
+              background: "#334155",
+              padding: "10px",
+              borderRadius: "10px"
+            }}>
+              <img
+                src={item.thumbnail}
+                alt={item.title}
+                style={{ width: "100%", borderRadius: "8px" }}
+              />
+              <h4>{item.title}</h4>
+              <p>💲 {item.price}</p>
+              <p style={{ fontSize: "12px", opacity: 0.7 }}>
+                {item.category}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* INSIGHT */}
       <div style={{ marginTop: "20px", ...card }}>
         <h3>Insight</h3>
-        <p>{insightText}</p>
-        <p>Rata-rata harga: ${rataRata}</p>
-        <p>Terdapat variasi harga dalam kategori ini.</p>
+        <p>• Rata-rata harga produk: ${rataRata}</p>
+        <p>• Terdapat variasi harga yang cukup besar</p>
+        <p>• Kategori memiliki distribusi produk berbeda</p>
       </div>
 
       {/* KESIMPULAN */}
       <div style={{ marginTop: "20px", ...card }}>
         <h3>Kesimpulan</h3>
-        <p>• Data menunjukkan variasi harga produk yang cukup besar.</p>
-        <p>• Kategori tertentu memiliki jumlah produk lebih banyak.</p>
-        <p>• Tren penjualan menunjukkan peningkatan setiap tahun.</p>
-        <p>• Dashboard membantu memahami distribusi dan tren produk secara keseluruhan.</p>
+        <p>• Dashboard membantu memahami data dengan cepat</p>
+        <p>• Visualisasi mempermudah analisis tren</p>
+        <p>• Filter kategori memberikan insight lebih spesifik</p>
       </div>
 
     </div>
